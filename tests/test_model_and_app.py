@@ -60,7 +60,7 @@ def test_app_runs_and_scores_a_client():
 
 def test_app_scores_the_sample_list():
     at = AppTest.from_file(APP, default_timeout=120).run()
-    sample_button = [b for b in at.button if "sample" in b.label.lower()][0]
+    sample_button = [b for b in at.button if b.label == "Try the sample"][0]
     sample_button.click().run()
     assert not at.exception
     assert at.session_state["scored_rows"] == 4521

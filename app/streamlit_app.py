@@ -515,13 +515,12 @@ with tab_batch:
                                     help=f"Up to {MAX_ROWS:,} rows and {MAX_MB} MB. Commas or semicolons both work.")
     with u2:
         st.html('<div class="fd-section">No file to hand?</div>')
-        if st.button(f"Try the sample list ({len(load_sample()):,} clients)", icon=":material/play_arrow:",
-                     width="stretch"):
+        if st.button("Try the sample", icon=":material/play_arrow:", width="stretch"):
             st.session_state["use_sample"] = True
-        st.download_button("Download the sample file", SAMPLE_PATH.read_bytes(),
+        st.download_button("Download it", SAMPLE_PATH.read_bytes(),
                            file_name=SAMPLE_PATH.name, mime="text/csv", icon=":material/download:",
                            width="stretch")
-        st.caption("The sample is the UCI test file. Its clients also appear in the data the model learned "
+        st.caption(f"The sample is the UCI test file ({len(load_sample()):,} clients). Its clients also appear in the data the model learned "
                    "from, so use it to try the app, not to judge the model.")
     with st.expander("What the file needs"):
         st.markdown(
