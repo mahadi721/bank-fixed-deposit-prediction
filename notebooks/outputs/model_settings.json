@@ -1,0 +1,63 @@
+{
+  "model": "XGBoost",
+  "strategy": "none",
+  "params": {
+    "colsample_bytree": 0.6,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "reg_lambda": 3
+  },
+  "class_weight_params": {},
+  "calibration": "uncalibrated",
+  "random_state": 42,
+  "numeric": [
+    "age",
+    "balance",
+    "campaign_contacts",
+    "prior_contacts",
+    "days_since_prior"
+  ],
+  "categorical": [
+    "job",
+    "marital_status",
+    "education",
+    "credit_default",
+    "housing_loan",
+    "personal_loan",
+    "contact_type",
+    "prior_outcome",
+    "contacted_before"
+  ],
+  "raw_inputs": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "cutoffs": {
+    "Top 10% of the list": 0.23518626391887665,
+    "Top 20% of the list": 0.14748814702033997,
+    "Top 30% of the list": 0.1115252897143364,
+    "Break-even (deposit worth 10 calls)": 0.1,
+    "Default 0.5": 0.5
+  },
+  "value_per_subscription": 50,
+  "cost_per_call": 5,
+  "cleaning": {
+    "never_contacted_code": -1,
+    "max_prior_contacts": 100,
+    "age_range": [
+      18,
+      100
+    ]
+  }
+}
