@@ -14,3 +14,4 @@ notebooks/outputs/*.joblib
 
 # local Python environment and scratch
 .venv/
+~$*
