@@ -24,7 +24,7 @@ Only 11.7% of the calls in this data ended in a subscription, so most of the cal
 
 The project covers the full workflow:
 
-- a first look at the data, with checks on the file format, the 10% sample file, duplicates, codes and the time pattern;
+- a first look at the data, with checks on the file format, duplicates, codes and the time pattern;
 - cleaning with fixed rules, with histograms before and after;
 - a look at missing values and why they are missing;
 - analysis of what goes with subscribing (job, age, money and loans, the contact channel, the number of calls and earlier campaigns);
