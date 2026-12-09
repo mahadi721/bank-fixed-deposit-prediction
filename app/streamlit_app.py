@@ -739,10 +739,9 @@ with tab_about:
     st.markdown(f"Code, notebook, slides and the full report: [{meta['repo_url']}]({meta['repo_url']})")
     st.caption("A decision aid for the marketing team. Who to call is still the bank staff's decision.")
     st.divider()
-    b1, b2 = st.columns([1, 3], vertical_alignment="center")
     # the logo has black lettering, so it sits on a white tile to stay readable in the dark theme
     logo = base64.b64encode(LOGO.read_bytes()).decode()
-    b1.html(f'<div style="background:#fff;border-radius:12px;padding:10px 14px;display:inline-block">'
-            f'<img src="data:image/png;base64,{logo}" alt="Blossom Academy" style="width:190px;display:block"></div>')
-    b2.markdown("Built by **Group 1, Blossom Academy GROW Cohort 8**: Felicia Appiah, Fredrick Kofi Adobaw, "
+    st.html(f'<div style="background:#fff;border-radius:12px;padding:10px 14px;display:inline-block">'
+            f'<img src="data:image/png;base64,{logo}" alt="Blossom Academy" style="width:190px;max-width:100%;display:block"></div>')
+    st.markdown("Built by **Group 1, Blossom Academy GROW Cohort 8**: Felicia Appiah, Fredrick Kofi Adobaw, "
                 "Mahadi Abubakar, Eva Boamah and Sarah Ayesu.")
