@@ -2,21 +2,21 @@
 # The light and dark palettes below are used when a visitor picks Light or Dark.
 
 [theme]
-font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-baseRadius = "0.6rem"
+font = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+headingFont = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+baseRadius = "0.9rem"
 
 [theme.light]
-primaryColor = "#1f6fb2"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f2f5f9"
-textColor = "#14213d"
+primaryColor = "#0f8b7d"
+backgroundColor = "#fbfaf6"
+secondaryBackgroundColor = "#eef4f2"
+textColor = "#10302c"
 
 [theme.dark]
-primaryColor = "#5aa9e6"
-backgroundColor = "#0f1720"
-secondaryBackgroundColor = "#1b2633"
-textColor = "#e8edf3"
+primaryColor = "#3cc8b4"
+backgroundColor = "#0c1716"
+secondaryBackgroundColor = "#15292a"
+textColor = "#e6efed"
 
 [client]
 toolbarMode = "minimal"
