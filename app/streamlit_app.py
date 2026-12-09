@@ -65,9 +65,15 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* side panel floats over the page instead of pushing it across */
 @media (min-width: 768px) {{
-  section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; height: 100vh; z-index: 999992;
-                                     box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18); }}
+  section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; height: 100vh !important;
+                                     max-height: 100vh; z-index: 999992; box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18); }}
 }}
+/* the panel scrolls on its own, so nothing at the bottom is cut off on short screens */
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {{ height: 100%; overflow-y: auto; }}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {{ padding-bottom: 2rem; }}
+.fd-tiers {{ margin-top: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 14px; font-size: 0.9rem; line-height: 1.5;
+            background: rgba(15,139,125,0.08); border: 1px solid rgba(15,139,125,0.25); }}
+.fd-tiers b {{ font-weight: 700; }}
 
 /* header banner */
 .fd-hero {{ background: linear-gradient(135deg, {DEEP} 0%, #0f6e63 58%, #14a294 100%); color: #fff;
@@ -355,8 +361,9 @@ with st.sidebar:
     with st.container(key="card_rule"):
         st.markdown(f"**Minimum chance to call: {pct(call_cut)}**")
         st.markdown(explain)
-    st.caption(f"Call priority: **High** is the top 10% of chances ({pct(cut_high)} or more), **Medium** the next 20% "
-               f"({pct(cut_medium)} or more), **Low** the rest.")
+    st.markdown(f'<div class="fd-tiers"><b>Call priority</b><br><b style="color:{TEAL}">High</b>: the top 10% of chances '
+                f'({pct(cut_high)} or more)<br><b style="color:{AMBER}">Medium</b>: the next 20% ({pct(cut_medium)} or more)'
+                f'<br><b>Low</b>: the rest</div>', unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # Header
@@ -522,7 +529,7 @@ with tab_batch:
         st.download_button("Download it", SAMPLE_PATH.read_bytes(),
                            file_name=SAMPLE_PATH.name, mime="text/csv", icon=":material/download:",
                            width="stretch")
-        st.caption(f"The sample is the UCI test file ({len(load_sample()):,} clients). Its clients also appear in the data the model learned "
+        st.caption(f"The sample is UCI's bank.csv ({len(load_sample()):,} clients). Its clients also appear in the data the model learned "
                    "from, so use it to try the app, not to judge the model.")
     with st.expander("What the file needs"):
         st.markdown(
