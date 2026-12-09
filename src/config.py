@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REPO_URL = "https://github.com/mahadi721/bank-fixed-deposit-prediction"
 APP_URL = "https://fixed-deposit-predictor-app.streamlit.app"
-DATA_PATH = ROOT / "data" / "bank-train.csv"      # semicolon-separated, as downloaded from UCI
+DATA_PATH = ROOT / "data" / "bank-full.csv"       # semicolon-separated, as downloaded from UCI
 SEP = ";"
 SETTINGS_PATH = ROOT / "notebooks" / "outputs" / "model_settings.json"
 RESULTS_PATH = ROOT / "notebooks" / "outputs" / "results.json"

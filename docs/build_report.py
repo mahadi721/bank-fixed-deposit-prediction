@@ -245,7 +245,7 @@ story.append(Spacer(1, 10))
 h1("3. The data in brief", new_page=False)
 table([["Item", "Detail"],
        ["Dataset", "Bank Marketing, University of California, Irvine (UCI) Machine Learning Repository (dataset 222), "
-                   "full version (our bank-train.csv). The UCI test file (bank-test.csv) is a 10% sample of the "
+                   "full version (bank-full.csv). The UCI test file (bank-test.csv) is a 10% sample of the "
                    "same rows, so we did not merge it"],
        ["Size", f"{data['rows']:,} phone calls, one per client, from May 2008 to November 2010"],
        ["What we know per call", "Client details (age, job, marital status, education), money (balance, loans, "

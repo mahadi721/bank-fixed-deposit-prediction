@@ -13,10 +13,10 @@ Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. University
 
 We load the data from the files in [data/](data/) with `pd.read_csv()`:
 
-- `bank-train.csv` is the full data (UCI's `bank-full.csv`) and the only dataset we model on.
-- `bank-test.csv` is UCI's 10% sample (`bank.csv`). All of its 4,521 rows are already in `bank-train.csv`, so we did **not** merge the two files. The app uses it as a sample call list.
+- `bank-full.csv` is the full data, as named by UCI, and the only dataset we model on.
+- `bank-test.csv` is UCI's 10% sample (`bank.csv`). All of its 4,521 rows are already in `bank-full.csv`, so we did **not** merge the two files. The app uses it as a sample call list.
 
-Both files separate values with semicolons, so the first plain `read_csv()` gives one column. The notebook shows this and then reads the file again with `sep=';'`. Missing values are written as the word `unknown`. See [data/README.md](data/README.md) for the columns.
+Both files separate values with semicolons, so a plain `read_csv()` gives one column. The notebook shows this and then splits that column into the 17 real columns. Missing values are written as the word `unknown`. See [data/README.md](data/README.md) for the columns.
 
 ## About the Project
 
@@ -90,7 +90,7 @@ In cross-validation XGBoost scored a PR-AUC of 0.402 against 0.320 for Naive Bay
 ### Repository structure
 
 ```
-data/           bank-train.csv, bank-test.csv, bank-names.txt and data notes
+data/           bank-full.csv, bank-test.csv, bank-names.txt and data notes
 notebooks/      the executed notebook, its figures/ and outputs/
 src/            config, cleaning, pipeline, batch checks and the train script
 model/          saved pipeline (.joblib) and model_metadata.json
@@ -126,7 +126,7 @@ python -m src.train
 pytest
 ```
 
-The notebook reads the data from `../data/`, so run it from the `notebooks` folder. To run it somewhere else (Google Colab, for example), upload `bank-train.csv` and `bank-test.csv` next to it and change the paths to `'bank-train.csv'` and `'bank-test.csv'`.
+The notebook reads the data from `../data/`, so run it from the `notebooks` folder. To run it somewhere else (Google Colab, for example), upload `bank-full.csv` and `bank-test.csv` next to it and change the paths to `'bank-full.csv'` and `'bank-test.csv'`.
 
 To rebuild the PDF report and the slide deck (the deck needs Node.js):
 
