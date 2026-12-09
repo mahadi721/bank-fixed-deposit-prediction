@@ -1,0 +1,966 @@
+{
+  "model": "XGBoost",
+  "strategy": "none",
+  "params": {
+    "colsample_bytree": 0.6,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "reg_lambda": 3
+  },
+  "class_weight_params": {},
+  "calibration": "uncalibrated",
+  "random_state": 42,
+  "numeric": [
+    "age",
+    "balance",
+    "campaign_contacts",
+    "prior_contacts",
+    "days_since_prior"
+  ],
+  "categorical": [
+    "job",
+    "marital_status",
+    "education",
+    "credit_default",
+    "housing_loan",
+    "personal_loan",
+    "contact_type",
+    "prior_outcome",
+    "contacted_before"
+  ],
+  "raw_inputs": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "cutoffs": {
+    "Top 10% of the list": 0.23518626391887665,
+    "Top 20% of the list": 0.14748814702033997,
+    "Top 30% of the list": 0.1115252897143364,
+    "Break-even (deposit worth 10 calls)": 0.1,
+    "Default 0.5": 0.5
+  },
+  "value_per_subscription": 50,
+  "cost_per_call": 5,
+  "cleaning": {
+    "never_contacted_code": -1,
+    "max_prior_contacts": 100,
+    "age_range": [
+      18,
+      100
+    ]
+  },
+  "app_url": "https://fixed-deposit-predictor-app.streamlit.app",
+  "repo_url": "https://github.com/mahadi721/bank-fixed-deposit-prediction",
+  "train_rows": 36169,
+  "holdout_rows": 9042,
+  "train_rate": 0.11697862810694241,
+  "holdout": {
+    "PR-AUC": 0.391,
+    "ROC-AUC": 0.753,
+    "Brier score": 0.0874,
+    "average predicted": 0.1185,
+    "actual rate": 0.117
+  },
+  "holdout_operating": {
+    "Top 10% of the list": {
+      "cut-off": 0.2352,
+      "share called": 0.1066,
+      "precision": 0.4201,
+      "recall (capture)": 0.3828,
+      "lift": 3.5905
+    },
+    "Top 20% of the list": {
+      "cut-off": 0.1475,
+      "share called": 0.2019,
+      "precision": 0.3105,
+      "recall (capture)": 0.5359,
+      "lift": 2.6538
+    },
+    "Top 30% of the list": {
+      "cut-off": 0.1115,
+      "share called": 0.2973,
+      "precision": 0.2533,
+      "recall (capture)": 0.6437,
+      "lift": 2.1652
+    },
+    "Break-even (deposit worth 10 calls)": {
+      "cut-off": 0.1,
+      "share called": 0.3518,
+      "precision": 0.227,
+      "recall (capture)": 0.6824,
+      "lift": 1.9398
+    },
+    "Default 0.5": {
+      "cut-off": 0.5,
+      "share called": 0.0319,
+      "precision": 0.6493,
+      "recall (capture)": 0.1767,
+      "lift": 5.5492
+    }
+  },
+  "lift_table": [
+    {
+      "decile": 1,
+      "clients": 905,
+      "subscribers": 389,
+      "actual_rate": 0.4298,
+      "predicted_rate": 0.45680001378059387,
+      "lift": 3.6735,
+      "cumulative capture": 0.3677
+    },
+    {
+      "decile": 2,
+      "clients": 904,
+      "subscribers": 176,
+      "actual_rate": 0.1947,
+      "predicted_rate": 0.18860000371932983,
+      "lift": 1.6639,
+      "cumulative capture": 0.534
+    },
+    {
+      "decile": 3,
+      "clients": 904,
+      "subscribers": 116,
+      "actual_rate": 0.1283,
+      "predicted_rate": 0.1265999972820282,
+      "lift": 1.0967,
+      "cumulative capture": 0.6437
+    },
+    {
+      "decile": 4,
+      "clients": 904,
+      "subscribers": 72,
+      "actual_rate": 0.0796,
+      "predicted_rate": 0.1005999967455864,
+      "lift": 0.6807,
+      "cumulative capture": 0.7117
+    },
+    {
+      "decile": 5,
+      "clients": 904,
+      "subscribers": 67,
+      "actual_rate": 0.0741,
+      "predicted_rate": 0.08259999752044678,
+      "lift": 0.6334,
+      "cumulative capture": 0.775
+    },
+    {
+      "decile": 6,
+      "clients": 904,
+      "subscribers": 73,
+      "actual_rate": 0.0808,
+      "predicted_rate": 0.06859999895095825,
+      "lift": 0.6901,
+      "cumulative capture": 0.844
+    },
+    {
+      "decile": 7,
+      "clients": 904,
+      "subscribers": 49,
+      "actual_rate": 0.0542,
+      "predicted_rate": 0.05649999901652336,
+      "lift": 0.4632,
+      "cumulative capture": 0.8904
+    },
+    {
+      "decile": 8,
+      "clients": 904,
+      "subscribers": 53,
+      "actual_rate": 0.0586,
+      "predicted_rate": 0.04520000144839287,
+      "lift": 0.5011,
+      "cumulative capture": 0.9405
+    },
+    {
+      "decile": 9,
+      "clients": 904,
+      "subscribers": 33,
+      "actual_rate": 0.0365,
+      "predicted_rate": 0.03519999980926514,
+      "lift": 0.312,
+      "cumulative capture": 0.9716
+    },
+    {
+      "decile": 10,
+      "clients": 905,
+      "subscribers": 30,
+      "actual_rate": 0.0331,
+      "predicted_rate": 0.02410000003874302,
+      "lift": 0.2833,
+      "cumulative capture": 1.0
+    }
+  ],
+  "forecast": [
+    {
+      "group": "all clients: all",
+      "clients": 9042.0,
+      "actual": 1058.0,
+      "expected": 1071.5,
+      "low (95%)": 1016.7,
+      "high (95%)": 1126.3,
+      "inside range": true
+    }
+  ],
+  "out_of_time": {
+    "clients tested": 8731.0,
+    "actual rate": 0.2765,
+    "average predicted": 0.1536,
+    "PR-AUC": 0.4808,
+    "PR-AUC of random calling": 0.2765,
+    "ROC-AUC": 0.7157,
+    "capture in top 20%": 0.3679,
+    "rate in top 20%": 0.5083
+  },
+  "importance": [
+    {
+      "column": "poutcome",
+      "PR-AUC drop": 0.0786,
+      "SD": 0.0009
+    },
+    {
+      "column": "previous",
+      "PR-AUC drop": 0.0692,
+      "SD": 0.005
+    },
+    {
+      "column": "contact",
+      "PR-AUC drop": 0.0378,
+      "SD": 0.0034
+    },
+    {
+      "column": "age",
+      "PR-AUC drop": 0.0285,
+      "SD": 0.0055
+    },
+    {
+      "column": "housing",
+      "PR-AUC drop": 0.0249,
+      "SD": 0.0031
+    },
+    {
+      "column": "pdays",
+      "PR-AUC drop": 0.0186,
+      "SD": 0.0029
+    },
+    {
+      "column": "campaign",
+      "PR-AUC drop": 0.0164,
+      "SD": 0.0037
+    },
+    {
+      "column": "balance",
+      "PR-AUC drop": 0.0152,
+      "SD": 0.003
+    },
+    {
+      "column": "loan",
+      "PR-AUC drop": 0.0076,
+      "SD": 0.0012
+    },
+    {
+      "column": "education",
+      "PR-AUC drop": 0.0036,
+      "SD": 0.0013
+    },
+    {
+      "column": "marital",
+      "PR-AUC drop": 0.0034,
+      "SD": 0.0014
+    },
+    {
+      "column": "job",
+      "PR-AUC drop": 0.0019,
+      "SD": 0.0019
+    },
+    {
+      "column": "default",
+      "PR-AUC drop": 0.0,
+      "SD": 0.0001
+    }
+  ],
+  "rate_by_year": {
+    "2008": 0.0505,
+    "2009": 0.1706,
+    "2010": 0.516
+  },
+  "score_table": [
+    {
+      "share": 1,
+      "cutoff": 0.75413578748703,
+      "capture": 0.0671077504725898,
+      "hit_rate": 0.7888888888888889
+    },
+    {
+      "share": 2,
+      "cutoff": 0.6273550391197205,
+      "capture": 0.12948960302457466,
+      "hit_rate": 0.7569060773480663
+    },
+    {
+      "share": 3,
+      "cutoff": 0.5269210934638977,
+      "capture": 0.1720226843100189,
+      "hit_rate": 0.6715867158671587
+    },
+    {
+      "share": 4,
+      "cutoff": 0.448015958070755,
+      "capture": 0.20793950850661624,
+      "hit_rate": 0.6077348066298343
+    },
+    {
+      "share": 5,
+      "cutoff": 0.39997410774230957,
+      "capture": 0.24196597353497165,
+      "hit_rate": 0.5663716814159292
+    },
+    {
+      "share": 6,
+      "cutoff": 0.3644506633281708,
+      "capture": 0.2712665406427221,
+      "hit_rate": 0.5285451197053407
+    },
+    {
+      "share": 7,
+      "cutoff": 0.3258765637874603,
+      "capture": 0.2948960302457467,
+      "hit_rate": 0.4928909952606635
+    },
+    {
+      "share": 8,
+      "cutoff": 0.30186110734939575,
+      "capture": 0.32041587901701324,
+      "hit_rate": 0.46887966804979253
+    },
+    {
+      "share": 9,
+      "cutoff": 0.27483823895454407,
+      "capture": 0.33553875236294894,
+      "hit_rate": 0.43611793611793614
+    },
+    {
+      "share": 10,
+      "cutoff": 0.24971897900104523,
+      "capture": 0.3676748582230624,
+      "hit_rate": 0.4303097345132743
+    },
+    {
+      "share": 11,
+      "cutoff": 0.23133699595928192,
+      "capture": 0.38657844990548207,
+      "hit_rate": 0.41105527638190953
+    },
+    {
+      "share": 12,
+      "cutoff": 0.21886517107486725,
+      "capture": 0.4102079395085066,
+      "hit_rate": 0.4
+    },
+    {
+      "share": 13,
+      "cutoff": 0.2058279812335968,
+      "capture": 0.43005671077504726,
+      "hit_rate": 0.3872340425531915
+    },
+    {
+      "share": 14,
+      "cutoff": 0.19390513002872467,
+      "capture": 0.44612476370510395,
+      "hit_rate": 0.37282780410742494
+    },
+    {
+      "share": 15,
+      "cutoff": 0.1835363209247589,
+      "capture": 0.46880907372400754,
+      "hit_rate": 0.36578171091445427
+    },
+    {
+      "share": 16,
+      "cutoff": 0.17526865005493164,
+      "capture": 0.4820415879017013,
+      "hit_rate": 0.3524533517622668
+    },
+    {
+      "share": 17,
+      "cutoff": 0.1676774024963379,
+      "capture": 0.502835538752363,
+      "hit_rate": 0.3461288223812622
+    },
+    {
+      "share": 18,
+      "cutoff": 0.15974318981170654,
+      "capture": 0.5122873345935728,
+      "hit_rate": 0.33292383292383293
+    },
+    {
+      "share": 19,
+      "cutoff": 0.1534011960029602,
+      "capture": 0.5255198487712666,
+      "hit_rate": 0.32363213038416766
+    },
+    {
+      "share": 20,
+      "cutoff": 0.14871402084827423,
+      "capture": 0.5340264650283554,
+      "hit_rate": 0.3125
+    },
+    {
+      "share": 21,
+      "cutoff": 0.14315436780452728,
+      "capture": 0.5406427221172023,
+      "hit_rate": 0.30121116377040547
+    },
+    {
+      "share": 22,
+      "cutoff": 0.1379765421152115,
+      "capture": 0.5519848771266541,
+      "hit_rate": 0.293614881850176
+    },
+    {
+      "share": 23,
+      "cutoff": 0.1327381581068039,
+      "capture": 0.5689981096408318,
+      "hit_rate": 0.28942307692307695
+    },
+    {
+      "share": 24,
+      "cutoff": 0.12808869779109955,
+      "capture": 0.5793950850661626,
+      "hit_rate": 0.2824884792626728
+    },
+    {
+      "share": 25,
+      "cutoff": 0.12497980892658234,
+      "capture": 0.5888468809073724,
+      "hit_rate": 0.2756637168141593
+    },
+    {
+      "share": 26,
+      "cutoff": 0.12185366451740265,
+      "capture": 0.6020793950850661,
+      "hit_rate": 0.270948532539345
+    },
+    {
+      "share": 27,
+      "cutoff": 0.118684321641922,
+      "capture": 0.6143667296786389,
+      "hit_rate": 0.2662843097091356
+    },
+    {
+      "share": 28,
+      "cutoff": 0.11595577001571655,
+      "capture": 0.6219281663516069,
+      "hit_rate": 0.2598736176935229
+    },
+    {
+      "share": 29,
+      "cutoff": 0.11343685537576675,
+      "capture": 0.6332703213610587,
+      "hit_rate": 0.2555301296720061
+    },
+    {
+      "share": 30,
+      "cutoff": 0.1109321117401123,
+      "capture": 0.6436672967863895,
+      "hit_rate": 0.2510136380390711
+    },
+    {
+      "share": 31,
+      "cutoff": 0.10826219618320465,
+      "capture": 0.6521739130434783,
+      "hit_rate": 0.24616482340349624
+    },
+    {
+      "share": 32,
+      "cutoff": 0.10648775845766068,
+      "capture": 0.6578449905482041,
+      "hit_rate": 0.2405807120636018
+    },
+    {
+      "share": 33,
+      "cutoff": 0.10423088818788528,
+      "capture": 0.666351606805293,
+      "hit_rate": 0.23626005361930294
+    },
+    {
+      "share": 34,
+      "cutoff": 0.10225939005613327,
+      "capture": 0.6720226843100189,
+      "hit_rate": 0.23129472999349382
+    },
+    {
+      "share": 35,
+      "cutoff": 0.10043156147003174,
+      "capture": 0.6805293005671077,
+      "hit_rate": 0.22748815165876776
+    },
+    {
+      "share": 36,
+      "cutoff": 0.09863639622926712,
+      "capture": 0.6890359168241966,
+      "hit_rate": 0.223963133640553
+    },
+    {
+      "share": 37,
+      "cutoff": 0.09673351049423218,
+      "capture": 0.6937618147448015,
+      "hit_rate": 0.2193664076509265
+    },
+    {
+      "share": 38,
+      "cutoff": 0.09485498815774918,
+      "capture": 0.6994328922495274,
+      "hit_rate": 0.21536670547147846
+    },
+    {
+      "share": 39,
+      "cutoff": 0.09327541291713715,
+      "capture": 0.7069943289224953,
+      "hit_rate": 0.21213840045377197
+    },
+    {
+      "share": 40,
+      "cutoff": 0.09099459648132324,
+      "capture": 0.7117202268431002,
+      "hit_rate": 0.2081835775504562
+    },
+    {
+      "share": 41,
+      "cutoff": 0.0890582799911499,
+      "capture": 0.718336483931947,
+      "hit_rate": 0.205017534394389
+    },
+    {
+      "share": 42,
+      "cutoff": 0.08703836053609848,
+      "capture": 0.723062381852552,
+      "hit_rate": 0.2014218009478673
+    },
+    {
+      "share": 43,
+      "cutoff": 0.08553987741470337,
+      "capture": 0.7268431001890359,
+      "hit_rate": 0.1977880658436214
+    },
+    {
+      "share": 44,
+      "cutoff": 0.08396726846694946,
+      "capture": 0.7325141776937618,
+      "hit_rate": 0.19482151835093012
+    },
+    {
+      "share": 45,
+      "cutoff": 0.08237966895103455,
+      "capture": 0.7457466918714556,
+      "hit_rate": 0.19390513639714918
+    },
+    {
+      "share": 46,
+      "cutoff": 0.0811818391084671,
+      "capture": 0.7514177693761814,
+      "hit_rate": 0.1911517191632604
+    },
+    {
+      "share": 47,
+      "cutoff": 0.07949817180633545,
+      "capture": 0.7589792060491494,
+      "hit_rate": 0.18894117647058822
+    },
+    {
+      "share": 48,
+      "cutoff": 0.07798334956169128,
+      "capture": 0.7655954631379962,
+      "hit_rate": 0.18663594470046083
+    },
+    {
+      "share": 49,
+      "cutoff": 0.0766381025314331,
+      "capture": 0.7722117202268431,
+      "hit_rate": 0.1843827578424735
+    },
+    {
+      "share": 50,
+      "cutoff": 0.07524129003286362,
+      "capture": 0.775047258979206,
+      "hit_rate": 0.181375801813758
+    },
+    {
+      "share": 51,
+      "cutoff": 0.07392354309558868,
+      "capture": 0.7835538752362949,
+      "hit_rate": 0.17978746475818694
+    },
+    {
+      "share": 52,
+      "cutoff": 0.07228466123342514,
+      "capture": 0.7901701323251418,
+      "hit_rate": 0.17779668226286688
+    },
+    {
+      "share": 53,
+      "cutoff": 0.07091034203767776,
+      "capture": 0.7986767485822306,
+      "hit_rate": 0.1763355592654424
+    },
+    {
+      "share": 54,
+      "cutoff": 0.06964150071144104,
+      "capture": 0.8034026465028355,
+      "hit_rate": 0.17407331558468156
+    },
+    {
+      "share": 55,
+      "cutoff": 0.06832962483167648,
+      "capture": 0.8081285444234405,
+      "hit_rate": 0.1719284134325357
+    },
+    {
+      "share": 56,
+      "cutoff": 0.06717309355735779,
+      "capture": 0.8119092627599244,
+      "hit_rate": 0.16962875197472355
+    },
+    {
+      "share": 57,
+      "cutoff": 0.06624891608953476,
+      "capture": 0.8232514177693762,
+      "hit_rate": 0.16899495537446643
+    },
+    {
+      "share": 58,
+      "cutoff": 0.06511259824037552,
+      "capture": 0.8298676748582231,
+      "hit_rate": 0.16742944317315026
+    },
+    {
+      "share": 59,
+      "cutoff": 0.06372866034507751,
+      "capture": 0.834593572778828,
+      "hit_rate": 0.1655107778819119
+    },
+    {
+      "share": 60,
+      "cutoff": 0.0625947117805481,
+      "capture": 0.8440453686200378,
+      "hit_rate": 0.1646082949308756
+    },
+    {
+      "share": 61,
+      "cutoff": 0.06110965833067894,
+      "capture": 0.8478260869565217,
+      "hit_rate": 0.1626178390137781
+    },
+    {
+      "share": 62,
+      "cutoff": 0.05986139923334122,
+      "capture": 0.8553875236294896,
+      "hit_rate": 0.16143417766678558
+    },
+    {
+      "share": 63,
+      "cutoff": 0.05895615369081497,
+      "capture": 0.8591682419659735,
+      "hit_rate": 0.15958567415730338
+    },
+    {
+      "share": 64,
+      "cutoff": 0.05774009972810745,
+      "capture": 0.8620037807183365,
+      "hit_rate": 0.15759460860549507
+    },
+    {
+      "share": 65,
+      "cutoff": 0.05650978535413742,
+      "capture": 0.8686200378071833,
+      "hit_rate": 0.15637229879190062
+    },
+    {
+      "share": 66,
+      "cutoff": 0.055118829011917114,
+      "capture": 0.8752362948960303,
+      "hit_rate": 0.15516085790884718
+    },
+    {
+      "share": 67,
+      "cutoff": 0.05402909964323044,
+      "capture": 0.8771266540642723,
+      "hit_rate": 0.15318586992406735
+    },
+    {
+      "share": 68,
+      "cutoff": 0.0529513843357563,
+      "capture": 0.8818525519848771,
+      "hit_rate": 0.15173198894129128
+    },
+    {
+      "share": 69,
+      "cutoff": 0.05169818922877312,
+      "capture": 0.8865784499054821,
+      "hit_rate": 0.15034460650745313
+    },
+    {
+      "share": 70,
+      "cutoff": 0.05058322474360466,
+      "capture": 0.8903591682419659,
+      "hit_rate": 0.14883867909622372
+    },
+    {
+      "share": 71,
+      "cutoff": 0.04945987090468407,
+      "capture": 0.8941398865784499,
+      "hit_rate": 0.14735202492211838
+    },
+    {
+      "share": 72,
+      "cutoff": 0.04836040362715721,
+      "capture": 0.8960302457466919,
+      "hit_rate": 0.1456221198156682
+    },
+    {
+      "share": 73,
+      "cutoff": 0.04723178222775459,
+      "capture": 0.9017013232514177,
+      "hit_rate": 0.1445235570368126
+    },
+    {
+      "share": 74,
+      "cutoff": 0.046118564903736115,
+      "capture": 0.9102079395085066,
+      "hit_rate": 0.14392467493648184
+    },
+    {
+      "share": 75,
+      "cutoff": 0.04506213590502739,
+      "capture": 0.9139886578449905,
+      "hit_rate": 0.14258330875847833
+    },
+    {
+      "share": 76,
+      "cutoff": 0.04404354840517044,
+      "capture": 0.9206049149338374,
+      "hit_rate": 0.14173457508731083
+    },
+    {
+      "share": 77,
+      "cutoff": 0.04300817847251892,
+      "capture": 0.9253308128544423,
+      "hit_rate": 0.140620511347314
+    },
+    {
+      "share": 78,
+      "cutoff": 0.04191604256629944,
+      "capture": 0.9319470699432892,
+      "hit_rate": 0.13979866723380122
+    },
+    {
+      "share": 79,
+      "cutoff": 0.041046854108572006,
+      "capture": 0.9357277882797732,
+      "hit_rate": 0.1385972280554389
+    },
+    {
+      "share": 80,
+      "cutoff": 0.04002626612782478,
+      "capture": 0.9404536862003781,
+      "hit_rate": 0.13754492673486315
+    },
+    {
+      "share": 81,
+      "cutoff": 0.039054349064826965,
+      "capture": 0.947069943289225,
+      "hit_rate": 0.13681048607318405
+    },
+    {
+      "share": 82,
+      "cutoff": 0.0380718857049942,
+      "capture": 0.9499054820415879,
+      "hit_rate": 0.13555435662260587
+    },
+    {
+      "share": 83,
+      "cutoff": 0.03712424635887146,
+      "capture": 0.9508506616257089,
+      "hit_rate": 0.13404397068620919
+    },
+    {
+      "share": 84,
+      "cutoff": 0.03605709224939346,
+      "capture": 0.9565217391304348,
+      "hit_rate": 0.13324555628703094
+    },
+    {
+      "share": 85,
+      "cutoff": 0.035035390406847,
+      "capture": 0.9621928166351607,
+      "hit_rate": 0.13244860785844392
+    },
+    {
+      "share": 86,
+      "cutoff": 0.034248676151037216,
+      "capture": 0.9631379962192816,
+      "hit_rate": 0.13104423868312756
+    },
+    {
+      "share": 87,
+      "cutoff": 0.03324718028306961,
+      "capture": 0.9659735349716446,
+      "hit_rate": 0.12990974958688192
+    },
+    {
+      "share": 88,
+      "cutoff": 0.03240504860877991,
+      "capture": 0.9678638941398866,
+      "hit_rate": 0.1286917179841649
+    },
+    {
+      "share": 89,
+      "cutoff": 0.03140270709991455,
+      "capture": 0.9697542533081286,
+      "hit_rate": 0.12750093202435692
+    },
+    {
+      "share": 90,
+      "cutoff": 0.030396530404686928,
+      "capture": 0.9716446124763705,
+      "hit_rate": 0.12632096338166626
+    },
+    {
+      "share": 91,
+      "cutoff": 0.02945767529308796,
+      "capture": 0.9735349716446124,
+      "hit_rate": 0.12518230432668936
+    },
+    {
+      "share": 92,
+      "cutoff": 0.02833145670592785,
+      "capture": 0.9773156899810964,
+      "hit_rate": 0.12429378531073447
+    },
+    {
+      "share": 93,
+      "cutoff": 0.027364537119865417,
+      "capture": 0.9801512287334594,
+      "hit_rate": 0.12332025211083363
+    },
+    {
+      "share": 94,
+      "cutoff": 0.02622399479150772,
+      "capture": 0.9829867674858223,
+      "hit_rate": 0.12236733733380398
+    },
+    {
+      "share": 95,
+      "cutoff": 0.024974044412374496,
+      "capture": 0.9848771266540642,
+      "hit_rate": 0.12130384167636787
+    },
+    {
+      "share": 96,
+      "cutoff": 0.023757677525281906,
+      "capture": 0.9905482041587902,
+      "hit_rate": 0.12073732718894009
+    },
+    {
+      "share": 97,
+      "cutoff": 0.022376403212547302,
+      "capture": 0.9933837429111532,
+      "hit_rate": 0.11982670163037282
+    },
+    {
+      "share": 98,
+      "cutoff": 0.020708099007606506,
+      "capture": 0.995274102079395,
+      "hit_rate": 0.1188353458977542
+    },
+    {
+      "share": 99,
+      "cutoff": 0.01793847605586052,
+      "capture": 0.999054820415879,
+      "hit_rate": 0.11807417336907954
+    },
+    {
+      "share": 100,
+      "cutoff": 0.004187315236777067,
+      "capture": 1.0,
+      "hit_rate": 0.11700951117009512
+    }
+  ],
+  "input_options": {
+    "job": [
+      "admin",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital_status": [
+      "divorced",
+      "married",
+      "single"
+    ],
+    "education": [
+      "primary",
+      "secondary",
+      "tertiary",
+      "unknown"
+    ],
+    "credit_default": [
+      "no",
+      "yes"
+    ],
+    "housing_loan": [
+      "no",
+      "yes"
+    ],
+    "personal_loan": [
+      "no",
+      "yes"
+    ],
+    "contact_type": [
+      "cellular",
+      "not recorded",
+      "telephone"
+    ],
+    "prior_outcome": [
+      "failure",
+      "not contacted",
+      "other",
+      "success",
+      "unknown"
+    ]
+  },
+  "typical_client": {
+    "age": 39.0,
+    "balance": 450.0,
+    "campaign_contacts": 2.0,
+    "prior_contacts": 0.0,
+    "days_since_prior": null,
+    "job": "blue-collar",
+    "marital_status": "married",
+    "education": "secondary",
+    "credit_default": "no",
+    "housing_loan": "yes",
+    "personal_loan": "no",
+    "contact_type": "cellular",
+    "prior_outcome": "not contacted",
+    "contacted_before": "no"
+  }
+}
