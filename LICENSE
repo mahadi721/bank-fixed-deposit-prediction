@@ -24,7 +24,7 @@ SOFTWARE.
 Data licence
 
 The MIT licence above covers the code in this repository only. The files in
-data/ (bank-full.csv, bank-test.csv and bank-names.txt) are the Bank Marketing
+data/ (bank-full.csv, bank.csv and bank-names.txt) are the Bank Marketing
 dataset from the University of California, Irvine (UCI) Machine Learning
 Repository, created by Sergio Moro, Paulo Rita and Paulo Cortez, and shared
 under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
@@ -33,5 +33,5 @@ https://creativecommons.org/licenses/by/4.0/
 Source: https://archive.ics.uci.edu/dataset/222/bank+marketing
 DOI: https://doi.org/10.24432/C5K306
 
-bank-full.csv is unchanged from the UCI download, and bank-test.csv is the
-original bank.csv, renamed and otherwise unchanged. See data/README.md.
+bank-full.csv and bank.csv are unchanged from the UCI download.
+See data/README.md.

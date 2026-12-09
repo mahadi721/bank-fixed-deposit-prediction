@@ -13,7 +13,7 @@ RESULTS_PATH = ROOT / "notebooks" / "outputs" / "results.json"
 HOLDOUT_PATH = ROOT / "notebooks" / "outputs" / "holdout_scores.csv"
 MODEL_PATH = ROOT / "model" / "bank_fixed_deposit_model.joblib"
 METADATA_PATH = ROOT / "model" / "model_metadata.json"
-SAMPLE_PATH = ROOT / "data" / "bank-test.csv"     # the app's sample call list (also semicolons)
+SAMPLE_PATH = ROOT / "data" / "bank.csv"          # the app's sample call list (also semicolons)
 
 TARGET_RAW = "y"
 TARGET = "subscribed"

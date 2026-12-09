@@ -14,7 +14,7 @@ Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. University
 We load the data from the files in [data/](data/) with `pd.read_csv()`:
 
 - `bank-full.csv` is the full data, as named by UCI, and the only dataset we model on.
-- `bank-test.csv` is UCI's 10% sample (`bank.csv`). All of its 4,521 rows are already in `bank-full.csv`, so we did **not** merge the two files. The app uses it as a sample call list.
+- `bank.csv` is UCI's 10% sample of the full data. All of its 4,521 rows are already in `bank-full.csv`, so we did **not** merge the two files. The app uses it as a sample call list.
 
 Both files separate values with semicolons, so a plain `read_csv()` gives one column. The notebook shows this and then splits that column into the 17 real columns. Missing values are written as the word `unknown`. See [data/README.md](data/README.md) for the columns.
 
@@ -24,7 +24,7 @@ Only 11.7% of the calls in this data ended in a subscription, so most of the cal
 
 The project covers the full workflow:
 
-- a first look at the data, with checks on the file format, the test file, duplicates, codes and the time pattern;
+- a first look at the data, with checks on the file format, the 10% sample file, duplicates, codes and the time pattern;
 - cleaning with fixed rules, with histograms before and after;
 - a look at missing values and why they are missing;
 - analysis of what goes with subscribing (job, age, money and loans, the contact channel, the number of calls and earlier campaigns);
@@ -48,7 +48,7 @@ The project covers the full workflow:
 No installation needed: open the link in any browser, on a computer or a phone.
 
 - **Check a client:** enter one client's details and press Check this client to see the chance of subscribing, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
-- **Rank a call list:** upload a CSV with the original column names, with commas or semicolons (or try the sample, the UCI test file), to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
+- **Rank a call list:** upload a CSV with the original column names, with commas or semicolons (or try the sample, UCI's `bank.csv`), to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
 - **Who to call** (side panel): a set number of calls, call whenever a call pays for itself, or your own minimum chance. The app explains the rule in a sentence.
 - **How good is the model?** and **About** tabs explain the results and the terms.
 - **Theme:** Light, System or Dark from the icons at the top right (System follows your phone, computer or browser setting).
@@ -90,7 +90,7 @@ In cross-validation XGBoost scored a PR-AUC of 0.402 against 0.320 for Naive Bay
 ### Repository structure
 
 ```
-data/           bank-full.csv, bank-test.csv, bank-names.txt and data notes
+data/           bank-full.csv, bank.csv, bank-names.txt and data notes
 notebooks/      the executed notebook, its figures/ and outputs/
 src/            config, cleaning, pipeline, batch checks and the train script
 model/          saved pipeline (.joblib) and model_metadata.json
@@ -126,7 +126,7 @@ python -m src.train
 pytest
 ```
 
-The notebook reads the data from `../data/`, so run it from the `notebooks` folder. To run it somewhere else (Google Colab, for example), upload `bank-full.csv` and `bank-test.csv` next to it and change the paths to `'bank-full.csv'` and `'bank-test.csv'`.
+The notebook reads the data from `../data/`, so run it from the `notebooks` folder. To run it somewhere else (Google Colab, for example), upload `bank-full.csv` and `bank.csv` next to it and change the paths to `'bank-full.csv'` and `'bank.csv'`.
 
 To rebuild the PDF report and the slide deck (the deck needs Node.js):
 

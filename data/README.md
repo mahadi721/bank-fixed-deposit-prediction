@@ -19,7 +19,7 @@ The data was first described in: Moro, S., Laureano, R. and Cortez, P. (2011). U
 | File | What it is |
 |---|---|
 | `bank-full.csv` | The full data, as named by UCI: 45,211 calls, 16 inputs and the target `y`, in date order from May 2008 to November 2010. **This is the only dataset we model on.** |
-| `bank-test.csv` | UCI's `bank.csv`: a 10% random sample (4,521 rows) of the full data. Every one of its rows is also in `bank-full.csv`, so we do not merge the two files and we do not use this file to judge the model. The app uses it as a sample call list to try out. |
+| `bank.csv` | A 10% random sample (4,521 rows) of the full data. Every one of its rows is also in `bank-full.csv`, so we do not merge the two files and we do not use this file to judge the model. The app uses it as a sample call list to try out. |
 | `bank-names.txt` | The notes that come with the data: source, citation and column descriptions. |
 
 Both CSV files separate values with **semicolons** (`;`), so they open in one column in Excel unless split with Data > Text to Columns. In pandas, read them with `pd.read_csv(path, sep=';')`.
