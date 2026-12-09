@@ -1,0 +1,8 @@
+﻿{
+  "name": "bank-fixed-deposit-deck",
+  "private": true,
+  "description": "Builds the bank fixed deposit slide deck",
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}
