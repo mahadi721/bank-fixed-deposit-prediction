@@ -137,18 +137,6 @@ cd presentation && npm install && node build_presentation.js
 
 To put the team's real photos on the slide deck, replace the images in `presentation/team/` (same file names, square photos work best) and rebuild the deck.
 
-## The Team
-
-<img src="assets/blossom-logo-white.png" alt="Blossom Academy" width="220">
-
-Group 1, Blossom Academy GROW Cohort 8:
-
-- Felicia Appiah
-- Fredrick Kofi Adobaw
-- Mahadi Abubakar
-- Eva Boamah
-- Sarah Ayesu
-
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The data is shared by the University of California, Irvine (UCI) Machine Learning Repository under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see the data licence section of [LICENSE](LICENSE).
